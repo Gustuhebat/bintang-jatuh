@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bintang Jatuh </title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at bottom, #0d1b2a, #000);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h2 {
+      position: absolute;
+      top: 20px;
+      color: #5c8bef;
+    }
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px white;
+      animation: fall 1.5s linear forwards;
+    }
+    @keyframes fall {
+      from { transform: translateY(-20px) scale(1); opacity: 1; }
+      to { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    }
+    .message {
+      position: absolute;
+      bottom: 120px;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      text-align: center;
+    }
+    .message.show {
+      opacity: 1;
+    }
+    .btns {
+      position: absolute;
+      bottom: 50px;
+      display: none;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 25px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .accept {
+      background: #28a1d9;
+      color: white;
+    }
+    .reject {
+      background: #ccc;
+      color: #333;
+    }
+    /* hati jatuh */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: heartFall 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes heartFall {
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Tap Tap layar, Tunggu bintang jatuh... 🌠</h2>
+
+  <div class="message" id="message">Hi Love💕</div>
+
+  <div class="btns" id="btns">
+    <button class="accept" id="acceptBtn">Hi Too 💖</button>
+    <button class="reject" id="rejectBtn">prett 🙈</button>
+  </div>
+
+  <script>
+    const message = document.getElementById('message');
+    const btns = document.getElementById('btns');
+    const acceptBtn = document.getElementById('acceptBtn');
+    const rejectBtn = document.getElementById('rejectBtn');
+
+    let letters = [..."Hi Love 💕"];
+    let index = 0;
+
+    document.body.addEventListener('click', () => {
+      if(index < letters.length){
+        spawnStar(letters[index]);
+        index++;
+        if(index === letters.length){
+          setTimeout(()=>{
+            message.classList.add('show');
+            btns.style.display = 'block';
+          }, 2000);
+        }
+      }
+    });
+
+    function spawnStar(letter){
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random()*100 + "vw";
+      star.style.top = "0px";
+      document.body.appendChild(star);
+
+      setTimeout(()=>{
+        star.remove();
+        // tambah huruf ke message
+        message.textContent = message.textContent.slice(0,index) + letter;
+      },1500);
+    }
+
+    // tombol tolak kabur
+    rejectBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      rejectBtn.style.position = 'fixed';
+      rejectBtn.style.left = x + 'px';
+      rejectBtn.style.top = y + 'px';
+    });
+
+    // tombol terima = hujan hati
+    acceptBtn.addEventListener('click', () => {
+      for(let i=0; i<30; i++){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random()*100 + 'vw';
+        heart.style.animationDuration = (2+Math.random()*3)+'s';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(), 5000);
+      }
+      alert("Yeay! lopyu 😍💖");
+    });
+  </script>
+</body>
+</html>
